@@ -9,6 +9,8 @@ Built with Next.js 16 and Supabase (Postgres, sign-in, realtime). Lyrics come fr
 
 ## Set up (about 15 minutes)
 
+Putting it online for real? Follow [DEPLOY.md](DEPLOY.md), a step-by-step checklist for Supabase, Vercel and Resend.
+
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com) (the free tier is fine to start).
@@ -16,7 +18,8 @@ Built with Next.js 16 and Supabase (Postgres, sign-in, realtime). Lyrics come fr
    (Or with the Supabase CLI: `supabase link --project-ref <ref>` then `supabase db push`.)
 3. **Authentication > URL Configuration**
    - Site URL: your app's URL, e.g. `https://your-app.vercel.app`
-   - Redirect URLs: add `https://your-app.vercel.app/auth/callback` and `http://localhost:3000/auth/callback`
+   - Redirect URLs: add `https://your-app.vercel.app/**` and `http://localhost:3000/**`
+   - **Authentication > Emails > Templates**: paste `supabase/templates/magic_link.html` into Magic Link and `supabase/templates/confirm_signup.html` into Confirm signup, so sign-in links work on any device.
 4. **Authentication > Sign In / Providers**: make sure Email is enabled. Band members sign in with an emailed link; there are no passwords.
    Supabase's built-in email sender is rate limited and meant for testing. Before real bands use it, set up custom SMTP (Authentication > Emails > SMTP Settings), for example with Resend or Postmark.
 5. **Project Settings > API**: copy the project URL, the anon (or publishable) key, and the service role (or secret) key.
